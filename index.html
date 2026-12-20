@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a33">
+<title>ABHI ENGLISH | Speaking Reflex</title>
+<style>
+:root{
+ --navy:#101a33;--navy2:#1b2a49;--orange:#ff914d;--cream:#fffaf4;
+ --ink:#1b2943;--muted:#788195;--line:#e9e3dc;--soft:#fff1e6;
+ --green:#28745b;--shadow:0 18px 48px rgba(4,12,28,.2)
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px 14px 30px;background:radial-gradient(circle at 12% 0%,#26395d 0,transparent 32%),linear-gradient(145deg,#0c1428,#172544 62%,#0d172d);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+button,select{font:inherit}
+button{cursor:pointer}
+.app{width:min(860px,100%);margin:auto}
+.header{display:flex;align-items:center;justify-content:space-between;color:#fff;margin:0 2px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.13em;font-size:.82rem}
+.brand-icon{width:36px;height:36px;display:grid;place-items:center;background:var(--orange);color:var(--navy);border-radius:11px;font-weight:950}
+.brand-sub{color:#ffc08e;font-size:.7rem;letter-spacing:.14em;font-weight:800}
+.panel{overflow:hidden;border-radius:22px;background:var(--cream);box-shadow:var(--shadow);border:1px solid #ffffff70}
+.panel-head{padding:22px 25px 17px;background:linear-gradient(120deg,#fffaf4,#fff2e7);border-bottom:1px solid var(--line)}
+.kicker{font-size:.68rem;letter-spacing:.17em;font-weight:900;color:#a85a2d}
+h1{margin:7px 0 0;color:var(--navy);font-size:clamp(1.5rem,4vw,2rem);letter-spacing:-.04em}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:17px}
+select{max-width:100%;padding:10px 12px;border:1px solid #e5d7ca;border-radius:10px;background:#fff;color:var(--navy);font-weight:700}
+.timer-switch{display:flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #ead7c7;border-radius:999px;background:#fff;font-size:.8rem;font-weight:750;color:#39445a}
+.switch{appearance:none;width:34px;height:19px;margin:0;border-radius:99px;background:#c8cdd6;position:relative;cursor:pointer}
+.switch:before{content:"";position:absolute;width:13px;height:13px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.18s;box-shadow:0 1px 3px #0003}
+.switch:checked{background:var(--orange)}
+.switch:checked:before{transform:translateX(15px)}
+.main{padding:21px 25px 23px}
+.progress{display:flex;align-items:center;gap:11px;margin-bottom:16px;color:var(--muted);font-size:.74rem;font-weight:800}
+.track{height:6px;flex:1;background:#eee7df;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:5%;background:var(--orange);border-radius:99px;transition:width .2s}
+.card{padding:21px 22px 19px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.number{display:flex;align-items:center;gap:8px;color:#a85a2d;font-size:.72rem;font-weight:900;letter-spacing:.12em}
+.number b{width:32px;height:32px;display:grid;place-items:center;border-radius:10px;background:var(--soft);font-size:.92rem}
+.topic{color:#8790a0;font-size:.65rem;font-weight:900;letter-spacing:.12em;text-align:right}
+.label{margin-bottom:8px;color:#8a93a3;font-size:.68rem;letter-spacing:.13em;font-weight:900}
+.prompt{margin:0;color:var(--navy);font-size:clamp(1.35rem,4vw,1.95rem);line-height:1.4;font-weight:800;letter-spacing:-.03em}
+.timer-area{display:flex;align-items:center;gap:12px;margin-top:17px;padding-top:14px;border-top:1px solid #f0ebe5}
+.clock{min-width:68px;color:var(--navy);font-size:1.4rem;font-weight:900;font-variant-numeric:tabular-nums}
+.clock small{display:block;color:#8c94a3;font-size:.58rem;letter-spacing:.13em}
+.timer-track{height:6px;flex:1;background:#f0e8df;border-radius:99px;overflow:hidden}
+.timer-fill{height:100%;width:100%;background:var(--orange);transform-origin:left}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.btn{border:0;border-radius:10px;padding:10px 15px;font-size:.82rem;font-weight:850}
+.primary{background:var(--orange);color:#18233b}
+.dark{background:var(--navy);color:#fff}
+.light{background:#f4eee8;color:#39445a;border:1px solid #e9dfd5}
+.outline{background:#fff;color:var(--navy);border:1px solid #d9dce3}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.answers{margin-top:16px;padding:16px;border:1px solid #f0d6c3;border-radius:15px;background:#fff8f2}
+.answers[hidden],.translations[hidden]{display:none}
+.answers-title{margin:0 0 12px;color:#92502d;font-size:.77rem;letter-spacing:.12em;font-weight:900}
+.answer-list{display:grid;gap:9px}
+.answer{padding:11px 12px;background:#fff;border:1px solid #f0e1d6;border-radius:11px}
+.answer-row{display:flex;align-items:flex-start;gap:10px}
+.answer-tag{flex:0 0 70px;padding-top:2px;color:#a45b34;font-size:.64rem;letter-spacing:.09em;font-weight:900}
+.answer-text{margin:0;color:#24314b;font-size:.94rem;line-height:1.5;font-weight:650}
+.translations{margin:8px 0 0 80px;padding:8px 10px;border-left:2px solid #efb58e;color:#7a604e;font-size:.84rem;line-height:1.5}
+.answer-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px}
+.translation-toggle{background:#fff;border:1px solid #e8cbb7;color:#96542e}
+.audio-status{width:100%;min-height:16px;margin:3px 0 0;color:#7a6b60;font-size:.74rem}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:17px}
+.nav-count{color:#788195;font-size:.75rem;font-weight:800}
+.footer{padding:13px 20px;background:var(--navy);color:#ffc08e;font-size:.68rem;font-weight:850;letter-spacing:.12em;text-align:center}
+@media(max-width:560px){
+ body{padding:12px 9px 22px}.panel{border-radius:17px}.panel-head{padding:18px 15px 14px}.main{padding:15px 12px 18px}
+ .card{padding:17px 14px}.answer-tag{flex-basis:64px}.translations{margin-left:74px}
+ .actions .btn{flex:1 1 calc(50% - 8px)}.nav .btn{padding:9px 11px}.tools{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="header">
+  <div class="brand"><span class="brand-icon">AU</span><span>ABHI ENGLISH</span></div>
+  <div class="brand-sub">SPEAKING REFLEX</div>
+ </header>
+ <section class="panel">
+  <div class="panel-head">
+   <div class="kicker">THINK FAST · SPEAK NATURALLY</div>
+   <h1>Speaking Reflex Practice</h1>
+   <div class="tools">
+    <select id="category" aria-label="Choose a topic">
+     <option value="ALL">All topics</option>
+     <option value="TRANSPORTATION">Transportation</option>
+     <option value="WEATHER">Weather</option>
+     <option value="HEALTH & WELL-BEING">Health & Well-being</option>
+     <option value="PLANS & APPOINTMENTS">Plans & Appointments</option>
+    </select>
+    <label class="timer-switch"><input class="switch" type="checkbox" id="timerToggle" checked><span id="timerLabel">30-second timer</span></label>
+   </div>
+  </div>
+  <main class="main">
+   <div class="progress"><span>PROGRESS</span><div class="track"><div class="fill" id="progressFill"></div></div><span id="progressCount">01 / 20</span></div>
+   <article class="card">
+    <div class="card-top">
+     <div class="number"><b id="number">01</b><span>YOUR TURN</span></div>
+     <div class="topic" id="topic">TRANSPORTATION</div>
+    </div>
+    <div class="label">TRANSLATE INTO ENGLISH</div>
+    <p class="prompt" id="prompt" lang="vi"></p>
+    <div class="timer-area" id="timerArea">
+     <div class="clock"><span id="countdown">30</span><small>SECONDS</small></div>
+     <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+    </div>
+    <div class="actions">
+     <button class="btn primary" id="startTimer" type="button">Start 30s</button>
+     <button class="btn dark" id="reveal" type="button">Show answers</button>
+     <button class="btn light" id="hideAnswers" type="button" hidden>Hide answers</button>
+    </div>
+    <section class="answers" id="answers" hidden aria-live="polite">
+     <h2 class="answers-title">MODEL ANSWERS</h2>
+     <div class="answer-list" id="answerList"></div>
+     <div class="answer-controls">
+      <button class="btn translation-toggle" id="translationToggle" type="button">Show Vietnamese translations</button>
+      <button class="btn primary" id="playAudio" type="button">▶ Listen</button>
+      <button class="btn light" id="stopAudio" type="button">■ Stop</button>
+     </div>
+     <p class="audio-status" id="audioStatus" role="status"></p>
+    </section>
+   </article>
+   <div class="nav">
+    <button class="btn outline" id="previous" type="button">← Previous</button>
+    <span class="nav-count" id="navCount">1 / 20</span>
+    <button class="btn outline" id="next" type="button">Next →</button>
+   </div>
+  </main>
+  <footer class="footer">DESIGNED BY ABHI-UYEN</footer>
+ </section>
+</div>
+<audio id="questionAudio" preload="none"></audio>
+<script>
+const ITEMS = [{"n": 1, "category": "TRANSPORTATION", "vi": "Tôi bị kẹt xe gần một tiếng đồng hồ.", "original": "I was stuck in traffic for almost an hour.", "options": ["I was held up in traffic for nearly an hour.", "I was caught in traffic for almost an hour.", "I spent nearly an hour in a traffic jam."], "translations": ["Tôi bị kẹt xe gần một tiếng đồng hồ.", "Tôi bị tắc đường gần một tiếng đồng hồ.", "Tôi bị mắc kẹt trong dòng xe cộ gần một tiếng đồng hồ.", "Tôi đã mất gần một tiếng đồng hồ trong tình trạng tắc đường."]}, {"n": 2, "category": "TRANSPORTATION", "vi": "Đường hôm nay đông quá.", "original": "The traffic is so heavy today.", "options": ["The roads are really busy today.", "There's a lot of traffic today.", "The roads are extremely congested today."], "translations": ["Hôm nay giao thông rất đông đúc.", "Hôm nay đường sá khá đông.", "Hôm nay có rất nhiều xe cộ.", "Hôm nay đường sá bị ùn tắc nghiêm trọng."]}, {"n": 3, "category": "TRANSPORTATION", "vi": "Bạn có thể chỉ cho tôi đường đến đây không?", "original": "Could you show me how to get here?", "options": ["Could you give me directions to this place?", "Can you tell me how to reach this place?", "Would you mind showing me the way to this location?"], "translations": ["Bạn có thể chỉ cho tôi cách đến đây không?", "Bạn có thể chỉ đường đến địa điểm này cho tôi không?", "Bạn có thể cho tôi biết cách đến nơi này không?", "Bạn có phiền chỉ cho tôi đường đến địa điểm này không?"]}, {"n": 4, "category": "TRANSPORTATION", "vi": "Chúng ta bắt taxi nhé, tôi không muốn đi bộ nữa.", "original": "Let's take a taxi. I don't want to walk anymore.", "options": ["Let's get a taxi. I'm tired of walking.", "How about taking a taxi? I've had enough of walking.", "Why don't we get a cab? I don't feel like walking any further."], "translations": ["Chúng ta đi taxi nhé. Tôi không muốn đi bộ nữa.", "Chúng ta bắt taxi nhé. Tôi mệt vì đi bộ rồi.", "Hay là đi taxi nhé? Tôi đi bộ đủ rồi.", "Sao chúng ta không đi taxi nhỉ? Tôi không muốn đi bộ thêm chút nào nữa."]}, {"n": 5, "category": "TRANSPORTATION", "vi": "Tôi có thể đến muộn một chút vì kẹt xe.", "original": "I might be a little late because of the traffic.", "options": ["I may arrive a bit late due to heavy traffic.", "I might be slightly delayed by the traffic.", "I'm caught in traffic, so I might be running a little late."], "translations": ["Tôi có thể đến muộn một chút vì tắc đường.", "Tôi có thể đến muộn một chút do giao thông đông đúc.", "Tôi có thể bị chậm một chút vì tắc đường.", "Tôi đang bị kẹt xe nên có thể sẽ đến muộn một chút."]}, {"n": 6, "category": "WEATHER", "vi": "Trời có vẻ sắp mưa rồi.", "original": "It looks like it's going to rain.", "options": ["It seems like it's about to rain.", "It looks as though it's going to rain.", "I think it's going to start raining soon."], "translations": ["Có vẻ như trời sắp mưa.", "Có vẻ như trời sắp sửa mưa.", "Trông cứ như thể trời sắp mưa vậy.", "Tôi nghĩ trời sẽ bắt đầu mưa sớm thôi."]}, {"n": 7, "category": "WEATHER", "vi": "Tôi bị ướt hết vì quên mang áo mưa.", "original": "I got soaked because I forgot my raincoat.", "options": ["I got completely wet because I forgot to bring my raincoat.", "I ended up soaking wet because I left my raincoat behind.", "I got drenched because I didn't remember to bring my raincoat."], "translations": ["Tôi bị ướt sũng vì quên áo mưa.", "Tôi bị ướt hoàn toàn vì quên mang áo mưa.", "Kết quả là tôi ướt sũng vì để quên áo mưa.", "Tôi bị ướt đẫm vì không nhớ mang áo mưa."]}, {"n": 8, "category": "WEATHER", "vi": "Trời đang mưa, đừng quên mang dù nhé.", "original": "It's raining. Don't forget to bring an umbrella.", "options": ["It's raining, so remember to take an umbrella.", "Make sure you take an umbrella because it's raining.", "It's raining outside. Don't leave without an umbrella."], "translations": ["Trời đang mưa. Đừng quên mang theo ô nhé.", "Trời đang mưa, vì vậy hãy nhớ mang ô.", "Nhớ mang ô nhé vì trời đang mưa.", "Trời đang mưa bên ngoài. Đừng ra khỏi nhà mà không mang ô."]}, {"n": 9, "category": "WEATHER", "vi": "Thời tiết dạo này khá thất thường.", "original": "The weather has been quite unpredictable lately.", "options": ["The weather has been rather changeable recently.", "The weather has been changing a lot lately.", "The weather has been quite erratic these days."], "translations": ["Dạo gần đây thời tiết khá khó đoán.", "Gần đây thời tiết khá thất thường.", "Dạo này thời tiết thay đổi rất nhiều.", "Những ngày này thời tiết khá bất thường."]}, {"n": 10, "category": "WEATHER", "vi": "Hy vọng ngày mai thời tiết sẽ tốt hơn.", "original": "I hope the weather will be better tomorrow.", "options": ["Hopefully, the weather will improve tomorrow.", "I'm hoping for better weather tomorrow.", "Let's hope tomorrow brings nicer weather."], "translations": ["Tôi hy vọng ngày mai thời tiết sẽ tốt hơn.", "Hy vọng ngày mai thời tiết sẽ cải thiện.", "Tôi mong ngày mai thời tiết đẹp hơn.", "Hy vọng ngày mai trời sẽ đẹp hơn."]}, {"n": 11, "category": "HEALTH & WELL-BEING", "vi": "Hôm nay tôi không được khỏe lắm.", "original": "I'm not feeling very well today.", "options": ["I'm feeling a bit under the weather today.", "I'm not feeling my best today.", "I'm feeling slightly unwell today."], "translations": ["Hôm nay tôi không cảm thấy khỏe lắm.", "Hôm nay tôi cảm thấy hơi không khỏe.", "Hôm nay tôi không được khỏe như bình thường.", "Hôm nay tôi cảm thấy hơi mệt trong người."]}, {"n": 12, "category": "HEALTH & WELL-BEING", "vi": "Tôi nghĩ mình sắp bị cảm rồi.", "original": "I think I'm coming down with a cold.", "options": ["I think I'm getting a cold.", "I feel like I'm catching a cold.", "I think I'm starting to develop a cold."], "translations": ["Tôi nghĩ mình sắp bị cảm lạnh rồi.", "Tôi nghĩ mình đang bị cảm.", "Tôi cảm thấy như mình sắp bị cảm.", "Tôi nghĩ mình bắt đầu có dấu hiệu bị cảm lạnh."]}, {"n": 13, "category": "HEALTH & WELL-BEING", "vi": "Tối qua tôi ngủ không ngon.", "original": "I didn't sleep well last night.", "options": ["I didn't get a good night's sleep last night.", "I slept poorly last night.", "I had a rather restless night."], "translations": ["Tối qua tôi ngủ không ngon.", "Tối qua tôi đã không có một giấc ngủ ngon.", "Tối qua tôi ngủ không tốt.", "Tối qua tôi trằn trọc suốt đêm."]}, {"n": 14, "category": "HEALTH & WELL-BEING", "vi": "Tôi nghĩ mình đã làm việc quá sức mấy ngày nay.", "original": "I think I've been overworking myself lately.", "options": ["I think I've been working too hard recently.", "I feel like I've been pushing myself too hard these past few days.", "I think I've been taking on too much work lately."], "translations": ["Tôi nghĩ gần đây mình đã làm việc quá sức.", "Tôi nghĩ gần đây mình đã làm việc quá nhiều.", "Tôi cảm thấy mấy ngày qua mình đã ép bản thân làm việc quá sức.", "Tôi nghĩ gần đây mình đã nhận quá nhiều việc."]}, {"n": 15, "category": "HEALTH & WELL-BEING", "vi": "Tôi cần nghỉ ngơi một chút để lấy lại năng lượng.", "original": "I need to take a break to recharge.", "options": ["I need to get some rest to regain my energy.", "I need some time to relax and recharge my batteries.", "I need to rest for a while to get my energy back."], "translations": ["Tôi cần nghỉ giải lao để nạp lại năng lượng.", "Tôi cần nghỉ ngơi để lấy lại năng lượng.", "Tôi cần chút thời gian thư giãn và nạp lại năng lượng.", "Tôi cần nghỉ một lát để lấy lại sức."]}, {"n": 16, "category": "PLANS & APPOINTMENTS", "vi": "Cuối tuần này bạn có kế hoạch gì chưa?", "original": "Do you have any plans for this weekend?", "options": ["Have you got anything planned for this weekend?", "What are you up to this weekend?", "Have you made any plans for the weekend yet?"], "translations": ["Cuối tuần này bạn có kế hoạch gì không?", "Cuối tuần này bạn đã có dự định gì chưa?", "Cuối tuần này bạn định làm gì?", "Bạn đã lên kế hoạch gì cho cuối tuần chưa?"]}, {"n": 17, "category": "PLANS & APPOINTMENTS", "vi": "Chúng ta dời cuộc hẹn sang chiều được không?", "original": "Can we move our appointment to the afternoon?", "options": ["Could we reschedule our appointment for the afternoon?", "Can we push our appointment back to the afternoon?", "Would it be possible to arrange our appointment for the afternoon instead?"], "translations": ["Chúng ta có thể chuyển cuộc hẹn sang buổi chiều không?", "Chúng ta có thể sắp xếp lại cuộc hẹn vào buổi chiều không?", "Chúng ta có thể lùi cuộc hẹn sang buổi chiều không?", "Liệu chúng ta có thể sắp xếp cuộc hẹn vào buổi chiều thay thế được không?"]}, {"n": 18, "category": "PLANS & APPOINTMENTS", "vi": "Lịch của tôi khá linh hoạt.", "original": "My schedule is pretty flexible.", "options": ["I have a fairly flexible schedule.", "I'm quite flexible with my time.", "I can easily adjust my schedule."], "translations": ["Lịch trình của tôi khá linh hoạt.", "Tôi có lịch trình tương đối linh hoạt.", "Tôi khá linh hoạt về thời gian.", "Tôi có thể dễ dàng điều chỉnh lịch trình."]}, {"n": 19, "category": "PLANS & APPOINTMENTS", "vi": "Hãy báo cho tôi nếu có bất kỳ thay đổi nào nhé.", "original": "Let me know if anything changes.", "options": ["Please keep me informed of any changes.", "Please keep me posted if there are any changes.", "Give me a heads-up if anything changes."], "translations": ["Báo cho tôi biết nếu có gì thay đổi nhé.", "Vui lòng thông báo cho tôi nếu có bất kỳ thay đổi nào.", "Nhớ cập nhật cho tôi nếu có thay đổi nhé.", "Hãy báo trước cho tôi nếu có điều gì thay đổi."]}, {"n": 20, "category": "PLANS & APPOINTMENTS", "vi": "Tôi sẽ xác nhận lại với bạn sớm nhất có thể.", "original": "I'll confirm it with you as soon as possible.", "options": ["I'll get back to you with confirmation as soon as I can.", "I'll let you know for sure as soon as possible.", "I'll be in touch to confirm it at the earliest opportunity."], "translations": ["Tôi sẽ xác nhận lại với bạn sớm nhất có thể.", "Tôi sẽ liên hệ lại để xác nhận với bạn sớm nhất có thể.", "Tôi sẽ sớm báo lại chính xác cho bạn.", "Tôi sẽ liên hệ để xác nhận vào thời gian sớm nhất có thể."]}];
+const $ = id => document.getElementById(id);
+let currentIndex = 0;
+let visibleItems = ITEMS.slice();
+let timerEnabled = true;
+let remaining = 30;
+let timerInterval = null;
+let timerStartedAt = 0;
+let translationsVisible = false;
+
+function currentItem(){return visibleItems[currentIndex]}
+function stopTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
+function stopAudio(){
+ const audio=$("questionAudio");audio.pause();audio.currentTime=0;
+ audio.removeAttribute("src");audio.load();$("audioStatus").textContent="";
+}
+function resetTimer(){
+ stopTimer();remaining=30;$("countdown").textContent="30";$("timerFill").style.width="100%";
+ $("startTimer").disabled=!timerEnabled;$("startTimer").textContent="Start 30s";
+}
+function renderAnswers(item){
+ const rows=[["ORIGINAL",item.original, item.translations[0]],
+ ["OPTION 1",item.options[0],item.translations[1]],
+ ["OPTION 2",item.options[1],item.translations[2]],
+ ["OPTION 3",item.options[2],item.translations[3]]];
+ $("answerList").innerHTML=rows.map(([tag,text,vi])=>
+  `<div class="answer"><div class="answer-row"><span class="answer-tag">${tag}</span><p class="answer-text" lang="en">${escapeHTML(text)}</p></div><div class="translations" hidden lang="vi">${escapeHTML(vi)}</div></div>`
+ ).join("");
+ translationsVisible=false;
+ $("translationToggle").textContent="Show Vietnamese translations";
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showAnswers(auto=false){
+ stopTimer();renderAnswers(currentItem());$("answers").hidden=false;
+ $("reveal").hidden=true;$("hideAnswers").hidden=false;
+}
+function hideAnswers(){
+ stopAudio();$("answers").hidden=true;$("reveal").hidden=false;$("hideAnswers").hidden=true;
+ translationsVisible=false;
+}
+function render(){
+ stopTimer();stopAudio();
+ const item=currentItem();
+ $("number").textContent=String(item.n).padStart(2,"0");
+ $("topic").textContent=item.category;
+ $("prompt").textContent=item.vi;
+ $("progressCount").textContent=`${String(item.n).padStart(2,"0")} / 20`;
+ $("progressFill").style.width=`${item.n/20*100}%`;
+ $("navCount").textContent=`${item.n} / 20`;
+ $("previous").disabled=currentIndex===0;
+ $("next").disabled=currentIndex===visibleItems.length-1;
+ $("timerArea").hidden=!timerEnabled;
+ $("startTimer").hidden=!timerEnabled;
+ $("timerLabel").textContent=timerEnabled?"30-second timer":"Timer off";
+ $("timerToggle").checked=timerEnabled;
+ hideAnswers();resetTimer();
+}
+function startTimer(){
+ if(!timerEnabled||!$("answers").hidden)return;
+ stopTimer();remaining=30;timerStartedAt=Date.now();
+ $("startTimer").disabled=true;$("startTimer").textContent="Counting down…";
+ timerInterval=setInterval(()=>{
+  remaining=Math.max(0,30-(Date.now()-timerStartedAt)/1000);
+  $("countdown").textContent=String(Math.ceil(remaining));
+  $("timerFill").style.width=`${remaining/30*100}%`;
+  if(remaining<=0){stopTimer();showAnswers(true)}
+ },100);
+}
+function toggleTranslations(){
+ translationsVisible=!translationsVisible;
+ document.querySelectorAll(".translations").forEach(el=>el.hidden=!translationsVisible);
+ $("translationToggle").textContent=translationsVisible?"Hide Vietnamese translations":"Show Vietnamese translations";
+}
+function playAudio(){
+ stopAudio();
+ const item=currentItem(),audio=$("questionAudio");
+ audio.src=`audio/q${String(item.n).padStart(2,"0")}.mp3`;
+ audio.load();$("audioStatus").textContent="Loading…";
+ audio.oncanplay=()=>audio.play().then(()=>{$("audioStatus").textContent="Playing."}).catch(()=>{$("audioStatus").textContent="Playback could not start."});
+ audio.onended=()=>{$("audioStatus").textContent="Finished."};
+ audio.onerror=()=>{$("audioStatus").textContent="Audio file not found. Upload the MP3 files to the audio folder."};
+}
+function move(delta){
+ const target=currentIndex+delta;if(target<0||target>=visibleItems.length)return;
+ currentIndex=target;render();
+}
+$("startTimer").addEventListener("click",startTimer);
+$("reveal").addEventListener("click",()=>showAnswers(false));
+$("hideAnswers").addEventListener("click",hideAnswers);
+$("translationToggle").addEventListener("click",toggleTranslations);
+$("playAudio").addEventListener("click",playAudio);
+$("stopAudio").addEventListener("click",stopAudio);
+$("previous").addEventListener("click",()=>move(-1));
+$("next").addEventListener("click",()=>move(1));
+$("timerToggle").addEventListener("change",e=>{
+ timerEnabled=e.target.checked;resetTimer();$("timerArea").hidden=!timerEnabled;
+ $("startTimer").hidden=!timerEnabled;$("timerLabel").textContent=timerEnabled?"30-second timer":"Timer off";
+});
+$("category").addEventListener("change",e=>{
+ visibleItems=e.target.value==="ALL"?ITEMS.slice():ITEMS.filter(x=>x.category===e.target.value);
+ currentIndex=0;render();
+});
+document.addEventListener("keydown",e=>{
+ if(e.target.matches("button,select,input"))return;
+ if(e.key==="ArrowRight")move(1);
+ if(e.key==="ArrowLeft")move(-1);
+});
+render();
+</script>
+</body>
+</html>
